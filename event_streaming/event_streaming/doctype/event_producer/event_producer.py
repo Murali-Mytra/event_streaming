@@ -395,13 +395,13 @@ def set_delete(update):
 
 def get_updates(producer_site, last_update, doctypes):
 	"""Get all updates generated after the last update timestamp"""
-	docs = producer_site.post_request(
-		{
-			"cmd": "event_streaming.event_streaming.doctype.event_update_log.event_update_log.get_update_logs_for_consumer",
+	docs = producer_site.post_api(
+		"event_streaming.event_streaming.doctype.event_update_log.event_update_log.get_update_logs_for_consumer",
+		params={
 			"event_consumer": get_url(),
 			"doctypes": frappe.as_json(doctypes),
 			"last_update": last_update,
-		}
+		},
 	)
 	return [frappe._dict(d) for d in (docs or [])]
 

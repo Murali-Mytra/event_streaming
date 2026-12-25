@@ -153,11 +153,9 @@ def notify(consumer):
 	if consumer_status == "online":
 		try:
 			client = get_consumer_site(consumer.callback_url)
-			client.post_request(
-				{
-					"cmd": "event_streaming.event_streaming.doctype.event_producer.event_producer.new_event_notification",
-					"producer_url": get_url(),
-				}
+			client.post_api(
+				"event_streaming.event_streaming.doctype.event_producer.event_producer.new_event_notification",
+				params={"producer_url": get_url()},
 			)
 			consumer.flags.notified = True
 		except Exception:
